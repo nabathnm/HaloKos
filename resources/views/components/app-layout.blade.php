@@ -6,7 +6,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ config('app.name', 'EasyKos') }}</title>
+    <title>{{ config('app.name', 'HaloKos') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
@@ -16,7 +16,7 @@
             <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div class="flex items-center justify-between gap-3">
                     <a href="{{ route('home') }}" class="inline-flex items-center gap-2 text-2xl font-black tracking-tight md:text-3xl">
-                        <span aria-hidden="true">▦</span> EasyKos
+                        <span aria-hidden="true">▦</span> HaloKos
                     </a>
                     <button type="button"
                             class="nb-btn nb-nav-toggle py-2 px-3 text-base"
@@ -112,7 +112,7 @@
             <div class="flex flex-col items-center justify-between gap-5 md:flex-row">
                 <div>
                     <a href="{{ route('home') }}" class="text-3xl font-black tracking-tight">
-                        ▦ EasyKos
+                        ▦ HaloKos
                     </a>
                     <p class="mt-2 text-lg font-medium text-gray-600">
                         Cari kosan nyaman tanpa drama.
@@ -120,7 +120,7 @@
                 </div>
                 <div class="text-center md:text-right">
                     <p class="text-lg font-black underline decoration-pink-500 decoration-4">
-                        &copy; {{ date('Y') }} EasyKos Project.
+                        &copy; {{ date('Y') }} HaloKos Project.
                     </p>
                     <p class="mt-1 font-medium text-gray-500">
                         Malang, Indonesia

@@ -1,17 +1,17 @@
 {
     "openapi": "3.0.0",
     "info": {
-        "title": "EasyKos API Documentation",
-        "description": "Dokumentasi API untuk aplikasi EasyKos - Manajemen Kos-kosan",
+        "title": "HaloKos API Documentation",
+        "description": "Dokumentasi API untuk aplikasi HaloKos - Manajemen Kos-kosan",
         "contact": {
-            "email": "support@easykos.com"
+            "email": "support@halokos.com"
         },
         "version": "1.0.0"
     },
     "servers": [
         {
             "url": "http://localhost:8000",
-            "description": "EasyKos API Server Local"
+            "description": "HaloKos API Server Local"
         }
     ],
     "paths": {

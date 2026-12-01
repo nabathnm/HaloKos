@@ -3,14 +3,14 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>EasyKos | Selamat Datang</title>
+    <title>HaloKos | Selamat Datang</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen antialiased">
     <div class="nb-shell min-h-screen flex items-center py-10">
         <section class="nb-card w-full p-6 md:p-10">
             <p class="nb-kicker mb-3">Platform Kosan</p>
-            <h1 class="text-5xl leading-none font-black md:text-7xl">EasyKos</h1>
+            <h1 class="text-5xl leading-none font-black md:text-7xl">HaloKos</h1>
             <p class="mt-4 max-w-xl text-2xl font-semibold leading-tight">
                 Cari dan kelola kosan secara cepat dan langsung.
                 Fokus ke info kamar, harga, dan keputusan cepat.

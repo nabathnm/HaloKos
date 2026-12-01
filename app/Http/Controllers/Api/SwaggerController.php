@@ -6,14 +6,14 @@ use App\Http\Controllers\Controller;
 use OpenApi\Attributes as OA;
 
 #[OA\Info(
-    title: "EasyKos API Documentation",
+    title: "HaloKos API Documentation",
     version: "1.0.0",
-    description: "Dokumentasi API untuk aplikasi EasyKos - Manajemen Kos-kosan",
-    contact: new OA\Contact(email: "support@easykos.com")
+    description: "Dokumentasi API untuk aplikasi HaloKos - Manajemen Kos-kosan",
+    contact: new OA\Contact(email: "support@halokos.com")
 )]
 #[OA\Server(
     url: "http://localhost:8000",
-    description: "EasyKos API Server Local"
+    description: "HaloKos API Server Local"
 )]
 #[OA\SecurityScheme(
     securityScheme: "bearerAuth",
