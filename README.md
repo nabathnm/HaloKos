@@ -5,14 +5,13 @@ Website HaloKos adalah platform berbasis web yang memudahkan pengguna mencari da
 ## 👥 Anggota kelompok
 1. 245150700111031- Nabath Nuur Muhammad
 2. 245150701111027 - Muhammad Abi Abdillah
-3. 245150707111043 - Reinhard Frano Randalinggi
 
 ## 🎯 Fitur-fitur
 
 ### Fitur Wajib
 1. Manajemen Data Kos oleh Pemilik (CRUD)
 2. Detail Kos (foto, deskripsi, harga, fasilitas, status kamar)
-3. Registrasi dan Login (Role: Admin, Pemilik Kos, Pencari Kos)
+3. Registrasi dan Login (Role: Pemilik Kos, Pencari Kos)
 
 ### Fitur Opsional
 1. Update Status Ketersediaan Kamar
@@ -44,12 +43,10 @@ Website HaloKos adalah platform berbasis web yang memudahkan pengguna mencari da
    php artisan serve
    ```
 
-Catatan: admin default dibuat dari env (`ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`) saat `db:seed`.
-
 ## 🔄 Alur Sistem
 
 Alur 1: Registrasi dan Login Pengguna
-1. Pengguna melakukan registrasi akun sesuai role (Admin, Pemilik Kos, atau Pencari Kos)
+1. Pengguna melakukan registrasi akun sesuai role (Pemilik Kos, atau Pencari Kos)
 2. Pengguna melakukan login ke sistem
 3. Sistem memvalidasi data pengguna
 4. Sistem mengarahkan pengguna ke dashboard sesuai role
@@ -73,7 +70,7 @@ Alur 3: Melihat Detail Kos
    * nama VARCHAR
    * email VARCHAR (Unique)
    * password VARCHAR
-   * role ENUM (admin, pemilik, pencari)
+   * role ENUM (pemilik, pencari)
    * no_telepon VARCHAR
    * created_at TIMESTAMP
    * updated_at TIMESTAMP
