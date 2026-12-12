@@ -1,58 +1,124 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# HaloKos
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website HaloKos adalah platform berbasis web yang memudahkan pengguna mencari dan memesan kos berdasarkan lokasi, harga, dan fasilitas, serta membantu pemilik kos mengelola properti dan ketersediaan kamar secara real-time dengan sistem yang terintegrasi dan aman.
 
-## About Laravel
+## 👥 Anggota kelompok
+1. 245150700111031- Nabath Nuur Muhammad
+2. 245150701111027 - Muhammad Abi Abdillah
+3. 245150707111043 - Reinhard Frano Randalinggi
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🎯 Fitur-fitur
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Fitur Wajib
+1. Manajemen Data Kos oleh Pemilik (CRUD)
+2. Detail Kos (foto, deskripsi, harga, fasilitas, status kamar)
+3. Registrasi dan Login (Role: Admin, Pemilik Kos, Pencari Kos)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Fitur Opsional
+1. Update Status Ketersediaan Kamar
+2. Sistem Booking atau Pengajuan Sewa
+3. Pencarian dan Filter Kos berdasarkan lokasi, harga, dan fasilitas
 
-## Learning Laravel
+## 👤 _Role_
+| Role        | Hak Akses                        |
+| ----------- | -------------------------------- |
+| Pemilik Kos | Mengelola kosan yang dimiliki    |
+| Pencari Kos | Melihat dan memesan kosan        |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## ▶️ Cara Menjalankan (Dev)
+1. Install dependency
+   ```bash
+   composer install
+   npm install
+   ```
+2. Siapkan environment & database
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   php artisan migrate
+   php artisan db:seed
+   ```
+3. Build asset & jalankan server
+   ```bash
+   npm run build
+   php artisan serve
+   ```
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Catatan: admin default dibuat dari env (`ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`) saat `db:seed`.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## 🔄 Alur Sistem
 
-## Agentic Development
+Alur 1: Registrasi dan Login Pengguna
+1. Pengguna melakukan registrasi akun sesuai role (Admin, Pemilik Kos, atau Pencari Kos)
+2. Pengguna melakukan login ke sistem
+3. Sistem memvalidasi data pengguna
+4. Sistem mengarahkan pengguna ke dashboard sesuai role
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Alur 2: Pemilik Kos Mengelola Data Kos (CRUD)
+1. Pemilik kos login
+2. Masuk ke menu manajemen kos
+3. Tambah / ubah / hapus data kos (foto, deskripsi, harga, fasilitas)
+4. Kirim data ke sistem
+5. Data disimpan atau diperbarui di database
 
-```bash
-composer require laravel/boost --dev
+Alur 3: Melihat Detail Kos
+1. Pengguna login
+2. Pengguna memilih kos dari daftar
+3. Sistem menampilkan detail kos (foto, deskripsi, harga, fasilitas, status kamar)
 
-php artisan boost:install
-```
+## 🗂️ Desain Database
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+1. Tabel users
+   * id INT (PK, Auto Increment)
+   * nama VARCHAR
+   * email VARCHAR (Unique)
+   * password VARCHAR
+   * role ENUM (admin, pemilik, pencari)
+   * no_telepon VARCHAR
+   * created_at TIMESTAMP
+   * updated_at TIMESTAMP
 
-## Contributing
+2. Tabel kos
+   * id INT (PK, Auto Increment)
+   * pemilik_id INT (FK ke users)
+   * nama_kos VARCHAR
+   * alamat TEXT
+   * kota VARCHAR
+   * kecamatan VARCHAR
+   * tipe_kos ENUM (putra, putri, campur)
+   * harga DECIMAL(10,2)
+   * periode_harga ENUM (bulan, tahun)
+   * jumlah_kamar INT
+   * status_kamar ENUM (tersedia, penuh)
+   * deskripsi TEXT
+   * created_at TIMESTAMP
+   * updated_at TIMESTAMP
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+3. Tabel foto_kos
+   * id INT (PK, Auto Increment)
+   * kos_id INT (FK ke kos)
+   * url_foto VARCHAR
+   * urutan INT (DEFAULT 0)
+   * created_at TIMESTAMP
 
-## Code of Conduct
+4. Tabel fasilitas
+   * id INT (PK, Auto Increment)
+   * nama_fasilitas VARCHAR (Unique)
+   * created_at TIMESTAMP
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+5. Tabel kos_fasilitas
+   * id INT (PK, Auto Increment)
+   * kos_id INT (FK ke kos)
+   * fasilitas_id INT (FK ke fasilitas)
 
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+6. Tabel booking
+   * id INT (PK, Auto Increment)
+   * user_id INT (FK ke users)
+   * kos_id INT (FK ke kos)
+   * tanggal_booking DATE
+   * tanggal_mulai DATE
+   * tanggal_selesai DATE
+   * pesan TEXT
+   * status ENUM (pending, diterima, ditolak)
+   * created_at TIMESTAMP
+   * updated_at TIMESTAMP
